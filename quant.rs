@@ -414,3 +414,18 @@ pub fn bq_infer_experiment_text(layout: BioLayout, s: &BqStrandCounts) -> String
         kind, s.mixed as f64 / n, sense, s.sense as f64 / n, anti, s.antisense as f64 / n
     )
 }
+
+pub fn bq_quant_sf(names: &Vec<String>, lens: &Vec<i64>, keep: &Vec<bool>, q: &BqTxQuant) -> String {
+    let n = names.len();
+    if lens.len() != n || keep.len() != n || q.counts.len() != n || q.tpm.len() != n || q.effLens.len() != n {
+        panic!("quantSf: {} names, {} lengths, {} flags, {} counts", n, lens.len(), keep.len(), q.counts.len());
+    }
+    let mut s = String::from("Name\tLength\tEffectiveLength\tTPM\tNumReads\n");
+    for i in 0..n {
+        if keep[i] {
+            s.push_str(&format!("{}\t{}\t{:.3}\t{:.6}\t{:.3}\n", names[i], lens[i], q.effLens[i], q.tpm[i], q.counts[i]));
+        }
+    }
+    s
+}
+

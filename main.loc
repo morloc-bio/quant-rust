@@ -1,8 +1,8 @@
 --' Rust implementation of the quant module
 module quant-rust (*)
 
-import quant
-import bio-rust
+import bio/quant
+import bio/bio-rust
 
 record Rust => FragLenDist = "BqFragLenDist"
 record Rust => StrandCounts = "BqStrandCounts"
@@ -29,6 +29,7 @@ source Rust from "quant.rs"
   , "bq_salmon_meta_info" as salmonMetaInfo
   , "bq_lib_format_counts" as libFormatCounts
   , "bq_flen_dist" as flenDistText
+  , "bq_quant_sf" as quantSf
   , "bq_infer_experiment_text" as inferExperimentText
   )
 

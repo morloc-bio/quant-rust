@@ -1,4 +1,5 @@
 name: quant-rust
+library: bio
 version: 0.1.0
 homepage: null
 synopsis: Transcript and gene abundance from fragment placements
